@@ -16,8 +16,8 @@ data class FirmwarePaths(val codePath: String, val varsPath: String)
  * variables (boot order, Secure Boot state, etc.), so QEMU writes to it —
  * each VM gets its own private copy, seeded from the pristine VARS template
  * on first boot. Neither file is committed to the repo as a binary blob;
- * both are fetched by `scripts/fetch-firmware.sh` (edk2 OVMF for x86_64,
- * edk2 QEMU_EFI for aarch64) into `app/src/main/assets/firmware/`.
+ * both are fetched by `scripts/fetch-firmware.sh` (edk2/AAVMF firmware for
+ * aarch64) into `app/src/main/assets/firmware/`.
  */
 class FirmwareManager(private val context: Context) {
 
