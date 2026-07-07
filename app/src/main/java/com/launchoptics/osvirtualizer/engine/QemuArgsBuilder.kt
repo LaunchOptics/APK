@@ -1,6 +1,5 @@
 package com.launchoptics.osvirtualizer.engine
 
-import com.launchoptics.osvirtualizer.data.GuestArch
 import com.launchoptics.osvirtualizer.data.VmConfig
 import java.io.File
 
@@ -72,10 +71,7 @@ object QemuArgsBuilder {
     }
 
     private fun cpuModelFor(config: VmConfig, accel: AccelResult): String =
-        when {
-            accel.decision == AccelDecision.KVM -> "host"
-            config.profile.guestArch == GuestArch.AARCH64 -> "max"
-            config.profile.guestArch == GuestArch.X86_64 -> "max"
-            else -> "max"
-        }
+        // "host" passes through the real CPU's features 1:1 under KVM; "max"
+        // gives TCG the broadest feature set it can emulate.
+        if (accel.decision == AccelDecision.KVM) "host" else "max"
 }

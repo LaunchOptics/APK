@@ -15,32 +15,22 @@ enum class VmProfile(
     val description: String,
 ) {
     /**
-     * A generic 64-bit PC: BIOS/UEFI boot, i440fx/q35 chipset. Runs any x86_64
-     * ISO (mainstream Linux distros, legacy Windows, BSDs, ReactOS, etc).
-     *
-     * Host devices in the field are essentially all arm64, so this profile
-     * can never use KVM (the guest and host instruction sets differ) and
-     * always falls back to QEMU's TCG dynamic binary translator. It works
-     * everywhere but is CPU-emulation-bound, not "near native."
-     */
-    X86_64_PC(
-        displayName = "x86_64 PC (BIOS/UEFI)",
-        qemuBinaryName = "qemu-system-x86_64",
-        qemuMachineType = "q35",
-        guestArch = GuestArch.X86_64,
-        firmwareCodeAsset = "OVMF_CODE.fd",
-        firmwareVarsAsset = "OVMF_VARS.fd",
-        description = "Standard 64-bit PC. Runs x86_64 Linux/Windows/BSD ISOs via " +
-            "software CPU emulation (TCG) — broadly compatible, but not " +
-            "hardware-accelerated on ARM Android hardware.",
-    ),
-
-    /**
      * A 64-bit ARM "virt" board (Windows on ARM, ARM64 Linux distros, etc).
      * When the host device is itself arm64 and exposes /dev/kvm, QEMU can run
      * this profile with `-accel kvm`, executing guest instructions directly
      * on the host CPU via the kernel's KVM/pKVM hypervisor — this is the
      * genuinely near-native-performance path.
+     *
+     * This is deliberately the *only* profile the app offers. A guest whose
+     * architecture doesn't match the host's (e.g. x86_64 on an arm64 phone)
+     * can never use KVM and falls back to QEMU's TCG software translator,
+     * which tops out around 10-20% of native speed for a whole emulated OS —
+     * far short of "near native," so that path isn't worth shipping as a
+     * real feature here. x86 *applications* are a separate, better-solved
+     * problem: run them inside this ARM64 guest via a userspace translator
+     * (FEX-Emu/Box64) or, for Windows, via Windows-on-ARM's own built-in
+     * x86 translation (Prism) — both translate only app code while the
+     * guest kernel and drivers stay fully native.
      */
     ARM64_VIRT(
         displayName = "ARM64 (Windows on ARM / ARM Linux)",
@@ -55,6 +45,12 @@ enum class VmProfile(
     ),
 }
 
+/**
+ * [AARCH64] is the only guest architecture the app ships a profile for (see
+ * [VmProfile]); [X86_64] remains here purely so [com.launchoptics.osvirtualizer.engine.Accelerator]
+ * can identify an x86_64 *host* (e.g. a Chromebook or the emulator) to explain
+ * why KVM isn't available there either.
+ */
 enum class GuestArch { X86_64, AARCH64 }
 
 /** How a VM should be accelerated; AUTO lets [com.launchoptics.osvirtualizer.engine.Accelerator] decide. */
