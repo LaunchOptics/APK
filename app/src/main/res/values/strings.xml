@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OS Virtualizer</string>
+    <string name="notification_channel_name">Virtual machines</string>
+    <string name="notification_starting">Starting virtual machine…</string>
+
+    <string name="vm_list_title">Virtual Machines</string>
+    <string name="vm_list_empty">No virtual machines yet. Tap + to create one.</string>
+    <string name="vm_new">New VM</string>
+
+    <string name="vm_editor_title_new">New ARM64 VM</string>
+    <string name="vm_editor_title_edit">Edit VM</string>
+    <string name="vm_name_label">Name</string>
+    <string name="vm_memory_label">Memory (MB)</string>
+    <string name="vm_cpu_label">CPU cores</string>
+    <string name="vm_disk_size_label">Disk size (GB)</string>
+    <string name="vm_network_label">Enable network</string>
+    <string name="vm_cdrom_label">Boot/install ISO</string>
+    <string name="vm_cdrom_pick">Choose ISO…</string>
+    <string name="vm_cdrom_clear">Remove ISO</string>
+    <string name="vm_save">Save</string>
+    <string name="vm_accel_auto">Automatic (recommended)</string>
+    <string name="vm_accel_force_kvm">Force KVM</string>
+    <string name="vm_accel_force_tcg">Force TCG (software)</string>
+
+    <string name="accel_status_kvm">KVM — near-native performance</string>
+    <string name="accel_status_tcg">TCG — software emulation, reduced performance</string>
+
+    <string name="vm_start">Start</string>
+    <string name="vm_stop">Stop</string>
+    <string name="vm_delete">Delete</string>
+    <string name="vm_console_title">Console</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_host_arch">Host CPU architecture</string>
+    <string name="settings_kvm_available">/dev/kvm accessible</string>
+    <string name="settings_kvm_unavailable_hint">
+        Most phones don\'t expose /dev/kvm out of the box; this normally requires
+        a custom kernel build with KVM enabled (and root) on non-Pixel devices.
+    </string>
+</resources>
