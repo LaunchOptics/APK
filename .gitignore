@@ -1,0 +1,23 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Per-module build output
+app/build/
+app/schemas/
+
+# Native binaries are produced by scripts/build-qemu.sh / CI, not committed as blobs
+app/src/main/jniLibs/**/*.so
+
+# UEFI firmware blobs are fetched by scripts/fetch-firmware.sh / CI, not committed as blobs
+app/src/main/assets/firmware/*.fd
+
+# QEMU source checkout used by scripts/build-qemu.sh
+.qemu-src/
